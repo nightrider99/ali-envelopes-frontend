@@ -4,160 +4,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ali Envelopes | Owner Dashboard</title>
+<title>Ali Envelopes | Envelope Catalogue</title>
 <style>
+:root{
+--green:#174b38;
+--lime:#c9e6a5;
+--paper:#f6f7f2;
+--ink:#17251f;
+--muted:#64736b;
+--line:#e3e8e1;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7f2;color:#17251f;font:15px/1.5 system-ui,sans-serif}
-header{background:#174b38;color:white;padding:18px 22px;font-weight:850}
-.wrap{max-width:1050px;margin:28px auto;padding:0 18px}
-.panel{background:white;border:1px solid #e0e7df;border-radius:14px;padding:20px;margin:16px 0}
-h1{margin:0 0 5px}h2{margin:0 0 14px}
-.muted,small{color:#617168}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label{display:block;font-size:13px;font-weight:700;margin:8px 0}
-input,select,textarea{width:100%;margin-top:5px;padding:11px;border:1px solid #ccd7ce;border-radius:8px;font:inherit}
-textarea{min-height:75px}
-button,.btn{border:0;border-radius:8px;padding:11px 15px;background:#174b38;color:white;font-weight:750;cursor:pointer}
-button:disabled{opacity:.5;cursor:wait}
-.secondary{background:#e9efe9;color:#244b37}
-.danger{background:#a83232}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.status{padding:10px;border-radius:8px;background:#eef4eb;margin:12px 0}
-.error{background:#fff0ed;color:#8b2c20}
-.hidden{display:none!important}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #e8eee8;padding:13px 0}
-.row small{display:block}
-.photo{max-width:150px;max-height:100px;object-fit:cover;border-radius:8px;margin-top:8px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
-@media(max-width:650px){.grid{grid-template-columns:1fr}.row{align-items:flex-start;flex-direction:column}}
+.wrap{max-width:1160px;margin:auto;padding:0 22px}
+header{background:var(--green);color:white;padding:18px 0}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:21px;font-weight:850}
+.brand span{color:var(--lime)}
+.hero{background:linear-gradient(120deg,#174b38,#246448);color:white;padding:62px 0}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:35px;align-items:center}
+.eyebrow{color:var(--lime);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:11px}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.04;margin:14px 0}
+.hero p{color:#e0ebe4;max-width:570px;font-size:17px}
+.hero-card{background:#ffffff12;border:1px solid #ffffff35;border-radius:20px;padding:25px}
+.hero-card strong{display:block;font-size:42px}
+.cta,button{display:inline-block;background:var(--lime);color:#163c2b;padding:11px 16px;border:0;border-radius:8px;font-weight:800;cursor:pointer;margin-top:12px}
+main{padding:42px 0 65px}
+.head{margin-bottom:18px}
+.head h2{font-size:30px;margin:0}
+.head p{color:var(--muted);margin:4px 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.tools input,.tools select{background:white;border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit}
+.tools input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.product{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;flex-direction:column;min-height:300px}
+.tag{background:#edf5e9;color:#28583d;border-radius:50px;padding:4px 10px;font-size:11px;font-weight:800;width:max-content}
+.product h3{font-size:21px;margin:13px 0 2px}
+.muted{color:var(--muted);font-size:13px}
+.photo{width:100%;height:180px;object-fit:cover;border-radius:9px;margin:12px 0;background:#f2f5f0}
+.specs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.specs span{background:#f5f7f4;padding:5px 8px;border-radius:7px;font-size:12px}
+.price-panel{background:#edf5e9;border-radius:9px;padding:11px;margin:8px 0}
+.price-panel strong{font-size:19px;color:#174b38}
+.product p{color:var(--muted);font-size:13px}
+.product button{margin-top:auto;background:var(--green);color:white}
+.empty{grid-column:1/-1;text-align:center;background:white;padding:40px;border-radius:12px;color:var(--muted)}
+.about{margin-top:45px;background:#eaf0e8;border-radius:18px;padding:25px;display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.contact{background:var(--green);color:white;padding:20px;border-radius:13px}
+.contact p{color:#d8e7dd}
+.contact a{display:inline-block;background:var(--lime);color:#183d2c;padding:9px 12px;border-radius:7px;font-weight:800;margin:5px 6px 0 0}
+footer{padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;background:#0c1a14a8;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.dialog{background:white;border-radius:16px;padding:22px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.detail-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}
+.detail-list div{background:#f5f7f4;padding:10px;border-radius:8px}
+.detail-list small{display:block;color:var(--muted)}
+.close{float:right;background:#edf1ed;color:#244b37}
+@media(max-width:800px){.hero-grid,.about{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.hero{padding:45px 0}}
 </style>
 </head>
 <body>
-<header>ALI ENVELOPES · Private Owner Dashboard</header>
-<main class="wrap">
-<h1>Catalogue Manager</h1>
-<p class="muted">Manage products, specifications, prices and photographs.</p>
-<div id="status" class="status">Checking login...</div>
 
-<section id="login" class="panel hidden">
-<h2>Owner Login</h2>
-<form id="loginForm">
-<label>Email
-<input id="email" type="email" autocomplete="username" required value="beparysohave@gmail.com">
-</label>
-<label>Password
-<input id="password" type="password" autocomplete="current-password" required>
-</label>
-<div class="actions">
-<button type="submit">Sign in</button>
-<a class="btn secondary" href="./index.html">Public Catalogue</a>
+<header>
+<div class="wrap nav">
+<div class="brand">ALI <span>ENVELOPES</span></div>
+<small>Envelope Catalogue · Dhaka, Bangladesh</small>
 </div>
-</form>
-</section>
+</header>
 
-<div id="app" class="hidden">
-<section class="panel">
-<div class="row" style="border:0">
+<section class="hero">
+<div class="wrap hero-grid">
 <div>
-<h2 style="margin:0">Your Products</h2>
-<small>Changes appear on your public website.</small>
+<div class="eyebrow">Quality paper. Professional presentation.</div>
+<h1>The right envelope<br>for every purpose.</h1>
+<p>Explore our envelope range by size, paper type, GSM and price. Find the specifications you need before placing an order.</p>
+<a class="cta" href="#catalogue">Explore Products ↓</a>
 </div>
-<button id="new">+ Add Envelope</button>
+<div class="hero-card">
+<strong id="count">0</strong>
+catalogue options to explore
+<hr>
+<b>3 Paper Categories</b><br>
+Offset · Brown Kraft · Korean Liner
 </div>
-<div id="products"></div>
+</div>
 </section>
 
-<section id="editor" class="panel hidden">
-<h2 id="formTitle">Add Envelope</h2>
-<form id="form">
-<input id="id" type="hidden">
+<main class="wrap" id="catalogue">
+<div class="head">
+<div class="eyebrow" style="color:#4c805d">Our Product Range</div>
+<h2>Envelope Catalogue</h2>
+<p>Search and filter by size, paper type and GSM.</p>
+</div>
 
-<div class="grid">
-<label>Product Name
-<input id="name" required placeholder="e.g. Offset Envelope 10 × 4">
-</label>
-
-<label>Paper Type
+<div class="tools">
+<input id="search" placeholder="Search size, GSM, product or usage...">
 <select id="paper">
+<option value="">All Paper Types</option>
 <option>Offset</option>
 <option>Brown Kraft</option>
 <option>Korean Liner</option>
 </select>
-</label>
-
-<label>Width (inches)
-<input id="width" type="number" min="0.1" step="0.1" required>
-</label>
-
-<label>Height (inches)
-<input id="height" type="number" min="0.1" step="0.1" required>
-</label>
-
-<label>Paper Weight (GSM)
-<input id="gsm" type="number" min="1" required>
-</label>
-
-<label>Wholesale Price per 1,000 Pieces (৳)
-<input id="price" type="number" min="0" step="0.01" placeholder="Leave blank if not set">
-</label>
-
-<label>Minimum Order Quantity (pieces)
-<input id="minOrder" type="number" min="1" value="1000" required>
-</label>
-
-<label>Available Stock (pieces)
-<input id="stock" type="number" min="0" step="1" placeholder="Leave blank if unknown">
-</label>
-
-<label>Colour
-<input id="colour">
-</label>
-
-<label>Printing Options
-<input id="printing">
-</label>
-
-<label>Finish / Quality
-<input id="finish">
-</label>
-
-<label>Recommended Uses
-<input id="uses">
-</label>
-
-<label>Display Order
-<input id="sort" type="number" value="0">
-</label>
+<select id="gsm">
+<option value="">All GSM</option>
+<option>65</option>
+<option>70</option>
+<option>80</option>
+<option>100</option>
+<option>105</option>
+<option>150</option>
+</select>
 </div>
 
-<label>Description
-<textarea id="description"></textarea>
-</label>
-
-<label>Product Photo (JPG, PNG or WebP; max 10 MB)
-<input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
-</label>
-
-<div id="preview"></div>
-
-<label>
-<input id="active" type="checkbox" checked style="width:auto">
-Visible on Public Catalogue
-</label>
-
-<div class="actions">
-<button id="save" type="submit">Save Product</button>
-<button type="button" class="secondary" id="cancel">Cancel</button>
+<div id="cards" class="grid">
+<div class="empty">Loading live catalogue...</div>
 </div>
-</form>
+
+<section class="about">
+<div>
+<h2>Made for Business Communication</h2>
+<p>From everyday office correspondence to premium document packaging, browse envelope options by paper weight and size. Printing and design can be arranged as required.</p>
+</div>
+<div class="contact">
+<h2>Need a Quotation?</h2>
+<p>Tell us the envelope size, paper type, GSM and quantity you need.</p>
+<a href="https://wa.me/8801731422601" target="_blank">WhatsApp: 01731-422601</a>
+<a href="tel:+8801731422601">Call Us</a>
+</div>
 </section>
-
-<div class="actions">
-<button class="secondary" id="logout">Sign Out</button>
-<a class="btn secondary" href="./index.html">Open Public Website</a>
-</div>
-</div>
 </main>
+
+<footer>
+<div class="wrap">
+© <span id="year"></span> Ali Envelopes ·
+17/3-A Sayed Hasan Ali Line, Babu Bazar, Dhaka-1000 ·
+<a href="./admin.html">Owner Login</a>
+</div>
+</footer>
+
+<div class="modal" id="modal">
+<div class="dialog">
+<button class="close" id="close">Close ✕</button>
+<div id="detail"></div>
+</div>
+</div>
 
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.0';
@@ -168,245 +161,147 @@ const db=createClient(
 );
 
 const $=id=>document.getElementById(id);
-let rows=[];
-let photoUrl=null;
+let items=[];
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
 '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[c]));
 
-function msg(s,bad=false){
-$('status').textContent=s;
-$('status').className='status'+(bad?' error':'');
+const money=n=>'৳ '+Number(n).toLocaleString('en-BD');
+
+function render(){
+const q=$('search').value.toLowerCase();
+const paper=$('paper').value;
+const gsm=$('gsm').value;
+
+const found=items.filter(x=>
+(!paper||x.paper_type===paper)&&
+(!gsm||String(x.gsm)===gsm)&&
+JSON.stringify(x).toLowerCase().includes(q)
+);
+
+$('count').textContent=items.length;
+
+$('cards').innerHTML=found.length?found.map(x=>`
+<article class="product">
+<span class="tag">${esc(x.paper_type)} Paper</span>
+
+<h3>${esc(x.name)}</h3>
+
+<div class="muted">
+${esc(x.width_in)} × ${esc(x.height_in)} inches · ${esc(x.gsm)} GSM
+</div>
+
+${x.image_url
+?`<img class="photo" src="${esc(x.image_url)}" alt="${esc(x.name)} envelope photo">`
+:'<div class="photo" style="display:grid;place-items:center;color:#68766b">Photo coming soon</div>'}
+
+<div class="specs">
+<span>${esc(x.colour||'Colour as required')}</span>
+<span>${esc(x.finish||'Quality finish')}</span>
+</div>
+
+<div class="price-panel">
+${x.price_per_1000!=null
+?`<strong>${money(x.price_per_1000)}</strong><div class="muted">Per 1,000 pieces</div>`
+:'<strong>Price on request</strong>'}
+</div>
+
+<div class="muted">
+Minimum order: ${Number(x.min_order_quantity||1000).toLocaleString()} pieces
+</div>
+
+<div class="muted">
+${x.stock_quantity==null
+?'Stock: Contact us'
+:'Available stock: '+Number(x.stock_quantity).toLocaleString()+' pieces'}
+</div>
+
+<p>${esc(x.uses||x.description||'Business correspondence')}</p>
+
+<button type="button" data-id="${x.id}">View Specifications →</button>
+</article>
+`).join(''):'<div class="empty">No envelopes match your search.</div>';
 }
 
-async function start(){
-const {data:{user},error}=await db.auth.getUser();
+function details(x){
+const fields=[
+['Paper Type',x.paper_type],
+['Size',x.width_in+' × '+x.height_in+' inches'],
+['Paper Weight',x.gsm+' GSM'],
+['Colour',x.colour],
+['Wholesale Price',x.price_per_1000==null?'Price on request':money(x.price_per_1000)+' per 1,000 pieces'],
+['Minimum Order',Number(x.min_order_quantity||1000).toLocaleString()+' pieces'],
+['Available Stock',x.stock_quantity==null?'Please contact us':Number(x.stock_quantity).toLocaleString()+' pieces'],
+['Printing',x.printing_options],
+['Finish',x.finish],
+['Recommended Use',x.uses],
+['Details',x.description]
+];
 
-if(error||!user){
-$('login').classList.remove('hidden');
-$('app').classList.add('hidden');
-msg('Please sign in with your owner account.');
-return;
+$('detail').innerHTML=`
+<span class="tag">${esc(x.paper_type)} Paper</span>
+<h2>${esc(x.name)}</h2>
+
+${x.image_url
+?`<img class="photo" src="${esc(x.image_url)}" alt="${esc(x.name)} envelope photo">`
+:''}
+
+<div class="detail-list">
+${fields.map(([a,b])=>`
+<div>
+<small>${esc(a)}</small>
+<b>${esc(b||'Please ask us')}</b>
+</div>
+`).join('')}
+</div>
+
+<a class="cta" style="background:#174b38;color:white"
+target="_blank"
+href="https://wa.me/8801731422601?text=${encodeURIComponent(
+'Hello Ali Envelopes, I am interested in '+x.name+
+'. Please send me a quotation.'
+)}">
+Ask for Quotation on WhatsApp
+</a>
+`;
+
+$('modal').classList.add('show');
 }
 
-if(user.app_metadata?.role!=='admin'){
-await db.auth.signOut();
-$('login').classList.remove('hidden');
-msg('This account does not have administrator permission.',true);
-return;
-}
+$('cards').addEventListener('click',e=>{
+const button=e.target.closest('button[data-id]');
+if(!button)return;
+const product=items.find(x=>x.id===button.dataset.id);
+if(product)details(product);
+});
 
-$('login').classList.add('hidden');
-$('app').classList.remove('hidden');
-msg('Administrator verified: '+user.email);
-await load();
-}
+$('close').onclick=()=>$('modal').classList.remove('show');
 
-async function load(){
+$('modal').onclick=e=>{
+if(e.target===$('modal'))$('modal').classList.remove('show');
+};
+
+['search','paper','gsm'].forEach(id=>
+$(id).addEventListener(id==='search'?'input':'change',render)
+);
+
+$('year').textContent=new Date().getFullYear();
+
 const {data,error}=await db
 .from('envelopes')
 .select('*')
+.eq('is_active',true)
 .order('sort_order')
 .order('created_at');
 
-if(error){msg(error.message,true);return;}
-rows=data||[];
+if(error){
+$('cards').innerHTML='<div class="empty">Catalogue could not load. Please try again later.</div>';
+console.error(error);
+}else{
+items=data||[];
 render();
 }
-
-function render(){
-$('products').innerHTML=rows.map(p=>`
-<div class="row">
-<div>
-<b>${esc(p.name)}</b>
-<small>${esc(p.paper_type)} · ${p.width_in} × ${p.height_in} in · ${p.gsm} GSM</small>
-<small>${p.price_per_1000==null?'Price not set':'৳ '+Number(p.price_per_1000).toLocaleString()+' / 1,000 pcs'} · ${p.is_active?'Public':'Hidden'}</small>
-</div>
-<div class="actions">
-<button type="button" class="secondary" data-edit="${p.id}">Edit</button>
-<button type="button" class="danger" data-del="${p.id}">Delete</button>
-</div>
-</div>
-`).join('')||'<p>No products yet. Add your first envelope.</p>';
-}
-
-function newProduct(){
-$('form').reset();
-$('id').value='';
-$('sort').value='0';
-$('minOrder').value='1000';
-$('price').value='';
-$('stock').value='';
-$('active').checked=true;
-photoUrl=null;
-$('preview').textContent='';
-$('formTitle').textContent='Add Envelope';
-$('editor').classList.remove('hidden');
-$('editor').scrollIntoView({behavior:'smooth'});
-}
-
-function edit(p){
-if(!p)return;
-
-$('id').value=p.id;
-$('name').value=p.name;
-$('paper').value=p.paper_type;
-$('width').value=p.width_in;
-$('height').value=p.height_in;
-$('gsm').value=p.gsm;
-$('price').value=p.price_per_1000??'';
-$('minOrder').value=p.min_order_quantity??1000;
-$('stock').value=p.stock_quantity??'';
-$('colour').value=p.colour||'';
-$('printing').value=p.printing_options||'';
-$('finish').value=p.finish||'';
-$('uses').value=p.uses||'';
-$('description').value=p.description||'';
-$('sort').value=p.sort_order||0;
-$('active').checked=p.is_active;
-$('photo').value='';
-photoUrl=p.image_url||null;
-
-$('preview').innerHTML=photoUrl
-?`<img class="photo" src="${esc(photoUrl)}" alt="Current product photo">`
-:'';
-
-$('formTitle').textContent='Edit Envelope';
-$('editor').classList.remove('hidden');
-$('editor').scrollIntoView({behavior:'smooth'});
-}
-
-$('products').addEventListener('click',async e=>{
-const button=e.target.closest('button[data-edit],button[data-del]');
-if(!button)return;
-
-const editId=button.dataset.edit;
-const delId=button.dataset.del;
-
-if(editId){
-edit(rows.find(p=>p.id===editId));
-return;
-}
-
-if(delId){
-const p=rows.find(x=>x.id===delId);
-if(!p)return;
-
-if(confirm('Permanently delete '+p.name+'?')){
-const {error}=await db.from('envelopes').delete().eq('id',delId);
-if(error)msg(error.message,true);
-else{
-msg('Product deleted.');
-await load();
-}
-}
-}
-});
-
-$('new').onclick=newProduct;
-$('cancel').onclick=()=>$('editor').classList.add('hidden');
-
-$('logout').onclick=async()=>{
-await db.auth.signOut();
-location.reload();
-};
-
-$('loginForm').onsubmit=async e=>{
-e.preventDefault();
-msg('Signing in...');
-
-const {error}=await db.auth.signInWithPassword({
-email:$('email').value.trim(),
-password:$('password').value
-});
-
-if(error){msg(error.message,true);return;}
-await start();
-};
-
-$('photo').onchange=()=>{
-const f=$('photo').files[0];
-if(!f)return;
-
-if(f.size>10*1024*1024){
-msg('Photo exceeds 10 MB.',true);
-$('photo').value='';
-return;
-}
-
-if(!['image/jpeg','image/png','image/webp'].includes(f.type)){
-msg('Use JPG, PNG or WebP.',true);
-$('photo').value='';
-return;
-}
-
-$('preview').textContent='Selected: '+f.name;
-};
-
-$('form').onsubmit=async e=>{
-e.preventDefault();
-$('save').disabled=true;
-msg('Saving product...');
-
-try{
-const id=$('id').value;
-let image_url=photoUrl;
-const file=$('photo').files[0];
-
-if(file){
-const ext=file.name.split('.').pop().toLowerCase();
-const path=crypto.randomUUID()+'.'+ext;
-
-const {error}=await db.storage
-.from('envelope-photos')
-.upload(path,file,{contentType:file.type,upsert:false});
-
-if(error)throw error;
-
-image_url=db.storage
-.from('envelope-photos')
-.getPublicUrl(path).data.publicUrl;
-}
-
-const record={
-name:$('name').value.trim(),
-paper_type:$('paper').value,
-width_in:Number($('width').value),
-height_in:Number($('height').value),
-gsm:Number($('gsm').value),
-price_per_1000:$('price').value===''?null:Number($('price').value),
-min_order_quantity:Number($('minOrder').value)||1000,
-stock_quantity:$('stock').value===''?null:Number($('stock').value),
-colour:$('colour').value.trim(),
-printing_options:$('printing').value.trim(),
-finish:$('finish').value.trim(),
-uses:$('uses').value.trim(),
-description:$('description').value.trim(),
-image_url,
-is_active:$('active').checked,
-sort_order:Number($('sort').value)||0,
-updated_at:new Date().toISOString()
-};
-
-const result=id
-?await db.from('envelopes').update(record).eq('id',id)
-:await db.from('envelopes').insert(record);
-
-if(result.error)throw result.error;
-
-$('editor').classList.add('hidden');
-msg('Product saved successfully.');
-await load();
-
-}catch(err){
-msg(err.message||'Save failed.',true);
-}finally{
-$('save').disabled=false;
-}
-};
-
-await start();
 </script>
 </body>
 </html>
