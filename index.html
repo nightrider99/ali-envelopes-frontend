@@ -1,10 +1,10 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ali Envelopes | Envelope Catalogue</title>
+
 <style>
 :root{
 --green:#174b38;
@@ -14,58 +14,326 @@
 --muted:#64736b;
 --line:#e3e8e1;
 }
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+
+body{
+margin:0;
+background:var(--paper);
+color:var(--ink);
+font:15px/1.55 system-ui,sans-serif;
+}
+
 a{color:inherit;text-decoration:none}
+
 .wrap{max-width:1160px;margin:auto;padding:0 22px}
+
 header{background:var(--green);color:white;padding:18px 0}
+
 .nav{display:flex;justify-content:space-between;align-items:center}
+
 .brand{font-size:21px;font-weight:850}
 .brand span{color:var(--lime)}
-.hero{background:linear-gradient(120deg,#174b38,#246448);color:white;padding:62px 0}
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:35px;align-items:center}
-.eyebrow{color:var(--lime);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:11px}
-.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.04;margin:14px 0}
+
+.hero{
+background:linear-gradient(120deg,#174b38,#246448);
+color:white;
+padding:62px 0;
+}
+
+.hero-grid{
+display:grid;
+grid-template-columns:1.25fr .75fr;
+gap:35px;
+align-items:center;
+}
+
+.eyebrow{
+color:var(--lime);
+font-weight:800;
+text-transform:uppercase;
+letter-spacing:2px;
+font-size:11px;
+}
+
+.hero h1{
+font-size:clamp(38px,6vw,64px);
+line-height:1.04;
+margin:14px 0;
+}
+
 .hero p{color:#e0ebe4;max-width:570px;font-size:17px}
-.hero-card{background:#ffffff12;border:1px solid #ffffff35;border-radius:20px;padding:25px}
+
+.hero-card{
+background:#ffffff12;
+border:1px solid #ffffff35;
+border-radius:20px;
+padding:25px;
+}
+
 .hero-card strong{display:block;font-size:42px}
-.cta,button{display:inline-block;background:var(--lime);color:#163c2b;padding:11px 16px;border:0;border-radius:8px;font-weight:800;cursor:pointer;margin-top:12px}
+
+.cta,button{
+display:inline-block;
+background:var(--lime);
+color:#163c2b;
+padding:11px 16px;
+border:0;
+border-radius:8px;
+font-weight:800;
+cursor:pointer;
+margin-top:12px;
+}
+
 main{padding:42px 0 65px}
+
 .head{margin-bottom:18px}
 .head h2{font-size:30px;margin:0}
 .head p{color:var(--muted);margin:4px 0}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-.tools input,.tools select{background:white;border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit}
+
+.tools{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin:20px 0;
+}
+
+.tools input,.tools select{
+background:white;
+border:1px solid var(--line);
+border-radius:9px;
+padding:12px;
+font:inherit;
+}
+
 .tools input{flex:1;min-width:200px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.product{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;flex-direction:column;min-height:300px}
-.tag{background:#edf5e9;color:#28583d;border-radius:50px;padding:4px 10px;font-size:11px;font-weight:800;width:max-content}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px;
+}
+
+.product{
+background:white;
+border:1px solid var(--line);
+border-radius:15px;
+padding:17px;
+display:flex;
+flex-direction:column;
+min-height:300px;
+}
+
+.tag{
+background:#edf5e9;
+color:#28583d;
+border-radius:50px;
+padding:4px 10px;
+font-size:11px;
+font-weight:800;
+width:max-content;
+}
+
 .product h3{font-size:21px;margin:13px 0 2px}
+
 .muted{color:var(--muted);font-size:13px}
-.photo{width:100%;height:180px;object-fit:cover;border-radius:9px;margin:12px 0;background:#f2f5f0}
+
+/* Product photos */
+.photo{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:9px;
+margin:12px 0;
+background:#f2f5f0;
+cursor:zoom-in;
+transition:transform .2s ease;
+}
+
+.photo:hover{transform:scale(1.02)}
+
 .specs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
-.specs span{background:#f5f7f4;padding:5px 8px;border-radius:7px;font-size:12px}
-.price-panel{background:#edf5e9;border-radius:9px;padding:11px;margin:8px 0}
+
+.specs span{
+background:#f5f7f4;
+padding:5px 8px;
+border-radius:7px;
+font-size:12px;
+}
+
+.price-panel{
+background:#edf5e9;
+border-radius:9px;
+padding:11px;
+margin:8px 0;
+}
+
 .price-panel strong{font-size:19px;color:#174b38}
+
 .product p{color:var(--muted);font-size:13px}
-.product button{margin-top:auto;background:var(--green);color:white}
-.empty{grid-column:1/-1;text-align:center;background:white;padding:40px;border-radius:12px;color:var(--muted)}
-.about{margin-top:45px;background:#eaf0e8;border-radius:18px;padding:25px;display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.contact{background:var(--green);color:white;padding:20px;border-radius:13px}
+
+.product button{
+margin-top:auto;
+background:var(--green);
+color:white;
+}
+
+.empty{
+grid-column:1/-1;
+text-align:center;
+background:white;
+padding:40px;
+border-radius:12px;
+color:var(--muted);
+}
+
+.about{
+margin-top:45px;
+background:#eaf0e8;
+border-radius:18px;
+padding:25px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+.contact{
+background:var(--green);
+color:white;
+padding:20px;
+border-radius:13px;
+}
+
 .contact p{color:#d8e7dd}
-.contact a{display:inline-block;background:var(--lime);color:#183d2c;padding:9px 12px;border-radius:7px;font-weight:800;margin:5px 6px 0 0}
-footer{padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-.modal{position:fixed;inset:0;background:#0c1a14a8;display:none;align-items:center;justify-content:center;padding:18px}
+
+.contact a{
+display:inline-block;
+background:var(--lime);
+color:#183d2c;
+padding:9px 12px;
+border-radius:7px;
+font-weight:800;
+margin:5px 6px 0 0;
+}
+
+footer{
+padding:22px 0;
+border-top:1px solid var(--line);
+color:var(--muted);
+font-size:12px;
+}
+
+/* Product details modal */
+.modal{
+position:fixed;
+inset:0;
+background:#0c1a14a8;
+display:none;
+align-items:center;
+justify-content:center;
+padding:18px;
+z-index:100;
+}
+
 .modal.show{display:flex}
-.dialog{background:white;border-radius:16px;padding:22px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
-.detail-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}
-.detail-list div{background:#f5f7f4;padding:10px;border-radius:8px}
-.detail-list small{display:block;color:var(--muted)}
-.close{float:right;background:#edf1ed;color:#244b37}
-@media(max-width:800px){.hero-grid,.about{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:540px){.grid{grid-template-columns:1fr}.hero{padding:45px 0}}
+
+.dialog{
+background:white;
+border-radius:16px;
+padding:22px;
+max-width:560px;
+width:100%;
+max-height:90vh;
+overflow:auto;
+}
+
+.detail-list{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+margin:15px 0;
+}
+
+.detail-list div{
+background:#f5f7f4;
+padding:10px;
+border-radius:8px;
+}
+
+.detail-list small{
+display:block;
+color:var(--muted);
+}
+
+.close{
+float:right;
+background:#edf1ed;
+color:#244b37;
+}
+
+/* FULL SCREEN IMAGE VIEWER */
+.lightbox{
+position:fixed;
+inset:0;
+z-index:9999;
+display:none;
+align-items:center;
+justify-content:center;
+background:rgba(0,0,0,.96);
+padding:20px;
+}
+
+.lightbox.show{display:flex}
+
+.lightbox img{
+display:block;
+max-width:100%;
+max-height:100%;
+width:auto;
+height:auto;
+object-fit:contain;
+border-radius:5px;
+cursor:default;
+}
+
+/* X button at top-left */
+.lightbox-close{
+position:absolute;
+top:18px;
+left:18px;
+width:48px;
+height:48px;
+border:0;
+border-radius:50%;
+background:white;
+color:#17251f;
+font-size:32px;
+font-weight:400;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:0;
+padding:0;
+z-index:2;
+}
+
+.lightbox-close:hover{background:var(--lime)}
+
+body.lightbox-open{overflow:hidden}
+
+@media(max-width:800px){
+.hero-grid,.about{grid-template-columns:1fr}
+.grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:540px){
+.grid{grid-template-columns:1fr}
+.hero{padding:45px 0}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -79,10 +347,11 @@ footer{padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <div class="wrap hero-grid">
 <div>
 <div class="eyebrow">Quality paper. Professional presentation.</div>
-<h1>The right envelope <br>for every purpose.Most affordable price in Bangladesh </h1>
+<h1>The right envelope <br>for every purpose. Most affordable price in Bangladesh</h1>
 <p>Explore our envelope range by size, paper type, GSM and price. Find the specifications you need before placing an order.</p>
 <a class="cta" href="#catalogue">Explore Products ↓</a>
 </div>
+
 <div class="hero-card">
 <strong id="count">0</strong>
 catalogue options to explore
@@ -94,6 +363,7 @@ Offset · Brown Kraft · Korean Liner
 </section>
 
 <main class="wrap" id="catalogue">
+
 <div class="head">
 <div class="eyebrow" style="color:#4c805d">Our Product Range</div>
 <h2>Envelope Catalogue</h2>
@@ -102,12 +372,14 @@ Offset · Brown Kraft · Korean Liner
 
 <div class="tools">
 <input id="search" placeholder="Search size, GSM, product or usage...">
+
 <select id="paper">
 <option value="">All Paper Types</option>
 <option>Offset</option>
 <option>Brown Kraft</option>
 <option>Korean Liner</option>
 </select>
+
 <select id="gsm">
 <option value="">All GSM</option>
 <option>65</option>
@@ -128,6 +400,7 @@ Offset · Brown Kraft · Korean Liner
 <h2>Made for Business Communication</h2>
 <p>From everyday office correspondence to premium document packaging, browse envelope options by paper weight and size. Printing and design can be arranged as required.</p>
 </div>
+
 <div class="contact">
 <h2>Need a Quotation?</h2>
 <p>Tell us the envelope size, paper type, GSM and quantity you need.</p>
@@ -135,6 +408,7 @@ Offset · Brown Kraft · Korean Liner
 <a href="tel:+8801731422601">Call Us</a>
 </div>
 </section>
+
 </main>
 
 <footer>
@@ -145,6 +419,7 @@ Offset · Brown Kraft · Korean Liner
 </div>
 </footer>
 
+<!-- PRODUCT DETAILS MODAL -->
 <div class="modal" id="modal">
 <div class="dialog">
 <button class="close" id="close">Close ✕</button>
@@ -152,7 +427,22 @@ Offset · Brown Kraft · Korean Liner
 </div>
 </div>
 
+<!-- FULL SCREEN IMAGE VIEWER -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-screen product photo">
+
+<button
+class="lightbox-close"
+id="lightboxClose"
+type="button"
+aria-label="Close image"
+>×</button>
+
+<img id="lightboxImage" src="" alt="Full-size product image">
+
+</div>
+
 <script type="module">
+
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.0';
 
 const db=createClient(
@@ -161,15 +451,21 @@ const db=createClient(
 );
 
 const $=id=>document.getElementById(id);
+
 let items=[];
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
 }[c]));
 
 const money=n=>'৳ '+Number(n).toLocaleString('en-BD');
 
 function render(){
+
 const q=$('search').value.toLowerCase();
 const paper=$('paper').value;
 const gsm=$('gsm').value;
@@ -184,6 +480,7 @@ $('count').textContent=items.length;
 
 $('cards').innerHTML=found.length?found.map(x=>`
 <article class="product">
+
 <span class="tag">${esc(x.paper_type)} Paper</span>
 
 <h3>${esc(x.name)}</h3>
@@ -220,11 +517,41 @@ ${x.stock_quantity==null
 <p>${esc(x.uses||x.description||'Business correspondence')}</p>
 
 <button type="button" data-id="${x.id}">View Specifications →</button>
+
 </article>
 `).join(''):'<div class="empty">No envelopes match your search.</div>';
+
 }
 
+/* OPEN FULL SCREEN IMAGE */
+function openLightbox(src,alt){
+
+if(!src)return;
+
+$('lightboxImage').src=src;
+$('lightboxImage').alt=alt||'Full-size product image';
+
+$('lightbox').classList.add('show');
+document.body.classList.add('lightbox-open');
+
+$('lightboxClose').focus();
+
+}
+
+/* CLOSE FULL SCREEN IMAGE */
+function closeLightbox(){
+
+$('lightbox').classList.remove('show');
+
+$('lightboxImage').src='';
+
+document.body.classList.remove('lightbox-open');
+
+}
+
+/* PRODUCT DETAILS */
 function details(x){
+
 const fields=[
 ['Paper Type',x.paper_type],
 ['Size',x.width_in+' × '+x.height_in+' inches'],
@@ -240,7 +567,9 @@ const fields=[
 ];
 
 $('detail').innerHTML=`
+
 <span class="tag">${esc(x.paper_type)} Paper</span>
+
 <h2>${esc(x.name)}</h2>
 
 ${x.image_url
@@ -248,46 +577,113 @@ ${x.image_url
 :''}
 
 <div class="detail-list">
+
 ${fields.map(([a,b])=>`
 <div>
 <small>${esc(a)}</small>
 <b>${esc(b||'Please ask us')}</b>
 </div>
 `).join('')}
+
 </div>
 
-<a class="cta" style="background:#174b38;color:white"
+<a class="cta"
+style="background:#174b38;color:white"
 target="_blank"
+rel="noopener noreferrer"
 href="https://wa.me/8801731422601?text=${encodeURIComponent(
 'Hello Ali Envelopes, I am interested in '+x.name+
 '. Please send me a quotation.'
 )}">
+
 Ask for Quotation on WhatsApp
+
 </a>
 `;
 
 $('modal').classList.add('show');
+
 }
 
+/* CATALOGUE CLICK HANDLER */
 $('cards').addEventListener('click',e=>{
+
+// Customer clicks product photo
+const photo=e.target.closest('img.photo');
+
+if(photo){
+openLightbox(photo.src,photo.alt);
+return;
+}
+
+// Customer clicks specifications button
 const button=e.target.closest('button[data-id]');
+
 if(!button)return;
-const product=items.find(x=>x.id===button.dataset.id);
+
+const product=items.find(x=>String(x.id)===button.dataset.id);
+
 if(product)details(product);
+
 });
 
+/* PRODUCT DETAILS IMAGE CLICK */
+$('detail').addEventListener('click',e=>{
+
+const photo=e.target.closest('img.photo');
+
+if(photo){
+openLightbox(photo.src,photo.alt);
+}
+
+});
+
+/* CLOSE BUTTON */
+$('lightboxClose').onclick=closeLightbox;
+
+/* CLICK OUTSIDE IMAGE TO CLOSE */
+$('lightbox').onclick=e=>{
+
+if(e.target===$('lightbox')){
+closeLightbox();
+}
+
+};
+
+/* ESCAPE KEY TO CLOSE */
+document.addEventListener('keydown',e=>{
+
+if(
+e.key==='Escape' &&
+$('lightbox').classList.contains('show')
+){
+
+closeLightbox();
+
+}
+
+});
+
+/* PRODUCT DETAILS CLOSE */
 $('close').onclick=()=>$('modal').classList.remove('show');
 
 $('modal').onclick=e=>{
-if(e.target===$('modal'))$('modal').classList.remove('show');
+
+if(e.target===$('modal')){
+$('modal').classList.remove('show');
+}
+
 };
 
+/* SEARCH AND FILTERS */
 ['search','paper','gsm'].forEach(id=>
 $(id).addEventListener(id==='search'?'input':'change',render)
 );
 
+/* YEAR */
 $('year').textContent=new Date().getFullYear();
 
+/* LOAD PRODUCTS FROM SUPABASE */
 const {data,error}=await db
 .from('envelopes')
 .select('*')
@@ -296,12 +692,20 @@ const {data,error}=await db
 .order('created_at');
 
 if(error){
+
 $('cards').innerHTML='<div class="empty">Catalogue could not load. Please try again later.</div>';
+
 console.error(error);
+
 }else{
+
 items=data||[];
+
 render();
+
 }
+
 </script>
+
 </body>
 </html>
